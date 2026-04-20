@@ -1,355 +1,410 @@
-type Feature = {
-  title: string;
-  description: string;
-};
-
-type FaqItem = {
-  question: string;
-  answer: string;
-};
-
-const audience = [
-  "хочешь бегать с пользой, а не наугад",
-  "только начинаешь и не знаешь, с чего стартовать",
-  "уже бегаешь, но топчешься на месте",
-  "хочешь вернуться после травмы без лишнего риска",
-  "ищешь понятный план, а не хаотичные советы из интернета",
+const forWhomItems = [
+  {
+    title: "Только начинаете бегать",
+    text: "Хотите стартовать грамотно — без боли в коленях и потерянного времени.",
+  },
+  {
+    title: "Застряли на одном результате",
+    text: "Уже бегаете, но прогресс остановился — нужна система и внешний взгляд.",
+  },
+  {
+    title: "Готовитесь к старту",
+    text: "5К, полумарафон или марафон — хотите финишировать с результатом.",
+  },
+  {
+    title: "Ищете сообщество",
+    text: "Бегать в одиночестве скучно. Нужны люди, которые понимают и мотивируют.",
+  },
 ];
 
-const features: Feature[] = [
+const features = [
   {
-    title: "Индивидуальный план на неделю",
-    description: "Под твой уровень, цель и график",
+    icon: "🗂️",
+    title: "Персональный план тренировок",
+    text: "Составляется под ваш уровень, цель и расписание. Обновляется каждый месяц.",
   },
   {
-    title: "Личный кабинет с календарём тренировок",
-    description: "Все тренировки и комментарии в одном месте",
+    icon: "💬",
+    title: "Чат с тренером",
+    text: "Задавайте вопросы в любой день. Ответ в течение 24 часов.",
   },
   {
-    title: "Синхронизация с часами и приложениями",
-    description: "Apple Watch, Garmin, Polar, Coros и другие",
+    icon: "📊",
+    title: "Разбор ваших тренировок",
+    text: "Загружаете файл из Garmin или Strava — получаете разбор с рекомендациями.",
   },
   {
-    title: "Обратная связь на каждую тренировку",
-    description: "Не просто \"молодец\", а понятный разбор",
+    icon: "🎥",
+    title: "Видеоуроки и база знаний",
+    text: "Техника бега, питание, восстановление — всё структурировано и доступно сразу.",
   },
   {
-    title: "Гибкая корректировка плана",
-    description: "Под самочувствие, занятость и реальную жизнь",
-  },
-  {
-    title: "Силовые и беговые упражнения",
-    description: "С видео и понятными объяснениями",
+    icon: "🏅",
+    title: "Клубные челленджи",
+    text: "Еженедельные задания, которые поддерживают мотивацию и создают ритм.",
   },
 ];
 
 const steps = [
-  "Получаешь план на неделю в личный кабинет",
-  "Выполняешь тренировки в удобном ритме",
-  "Данные подтягиваются с часов или телефона",
-  "Отправляешь отчёт и получаешь обратную связь",
-  "План обновляется по твоему состоянию и графику",
-];
-
-const coreValue = [
-  "понятный и эффективный план",
-  "поддержка тренера",
-  "разбор техники бега",
-  "обратная связь",
-  "гибкость и адаптация",
-  "сила, техника и восстановление",
-  "сообщество, где поддержат и поймут",
-];
-
-const results = [
-  "вышли на первые 5 км за 33 минуты, а затем пробежали полумарафон за 2 часа",
-  "пробежали первый марафон без развала на последних километрах",
-  "начали тренироваться регулярно, без откатов",
-  "перестали бегать хаотично и начали понимать, что и зачем делают",
-  "улучшили технику — ушёл дискомфорт, стало легче бежать",
-  "впервые почувствовали удовольствие от системных тренировок",
-];
-
-const faqItems: FaqItem[] = [
   {
-    question: "Я новичок — мне подойдёт?",
-    answer:
-      "Да. План подстраивается даже под самый базовый уровень. Начнём спокойно и постепенно.",
+    title: "Заполняете анкету",
+    text: "Рассказываете о своём уровне, цели и расписании. Занимает 3 минуты.",
   },
   {
-    question: "У меня нет беговых часов и пульсометра — что делать?",
-    answer:
-      "Можно начать с обычного телефона. Я подскажу, как всё удобно настроить.",
+    title: "Получаете план",
+    text: "Тренер формирует персональный план тренировок в течение 24 часов.",
   },
   {
-    question: "Если пропущу тренировку?",
-    answer:
-      "Ничего страшного. План адаптируется. Главное — быть на связи, а не пытаться делать идеально.",
-  },
-  {
-    question: "Если у меня загруженный график?",
-    answer:
-      "Это нормально. План подстраивается под твою неделю: можно менять дни и объём.",
-  },
-  {
-    question: "У меня была травма — не станет ли хуже?",
-    answer:
-      "Нет. Мы учитываем твой фон и строим прогрессию аккуратно: через адаптацию, технику и силовые.",
-  },
-  {
-    question: "Сколько времени занимают тренировки?",
-    answer:
-      "Зависит от цели и возможностей. Можно начать даже с 30 минут 3 раза в неделю.",
-  },
-  {
-    question: "Можно ли бегать на дорожке?",
-    answer: "Да, план спокойно адаптируется и под дорожку.",
-  },
-  {
-    question: "Как выглядит план и обратная связь?",
-    answer:
-      "У тебя будет личный кабинет с календарём, а после тренировок — комментарии, подсказки и корректировки.",
-  },
-  {
-    question: "С кем я буду бегать?",
-    answer:
-      "С сообществом людей, которые тоже тренируются, делятся отчётами и поддерживают друг друга.",
-  },
-  {
-    question: "А если мне не подойдёт?",
-    answer:
-      "Ты всегда можешь остановиться. Без давления и лишних обязательств.",
+    title: "Тренируетесь и растёте",
+    text: "Следуете плану, получаете обратную связь, видите прогресс.",
   },
 ];
 
-function Section({
-  id,
-  title,
-  subtitle,
-  children,
-}: {
-  id?: string;
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}) {
+const stats = [
+  {
+    value: "–18 мин",
+    label: "средний прирост на полумарафоне за 3 месяца",
+  },
+  {
+    value: "94%",
+    label: "участников рекомендуют клуб",
+  },
+  {
+    value: "1 200",
+    label: "финишей на стартах в 2024 году",
+  },
+  {
+    value: "0",
+    label: "участников бросили из-за травмы в первый месяц",
+  },
+];
+
+const testimonials = [
+  {
+    initials: "АК",
+    name: "Анна К.",
+    city: "Москва · полумарафон",
+    quote:
+      "«За 4 месяца улучшила время на 22 минуты. Раньше не верила, что это возможно без стресса.»",
+  },
+  {
+    initials: "ДМ",
+    name: "Дмитрий М.",
+    city: "Санкт-Петербург · марафон",
+    quote:
+      "«Наконец-то понял, как работает восстановление. Первый марафон — 3:54. Спасибо клубу.»",
+  },
+];
+
+const communityItems = [
+  {
+    icon: "💬",
+    title: "Закрытый чат участников",
+    text: "800+ атлетов делятся тренировками, опытом и поддерживают друг друга каждый день.",
+  },
+  {
+    icon: "📍",
+    title: "Совместные пробежки",
+    text: "Офлайн-встречи в Москве, Питере и других городах. Можно просто прийти.",
+  },
+  {
+    icon: "🏆",
+    title: "Клубные старты",
+    text: "Выезжаем на соревнования вместе — от местных 5К до крупных марафонов.",
+  },
+];
+
+const faqItems = [
+  {
+    q: "Подходит ли клуб, если я совсем новичок?",
+    a: "Да. Большинство участников начинали с нуля. Тренер составит план с учётом вашего текущего уровня.",
+  },
+  {
+    q: "Сколько времени нужно уделять в неделю?",
+    a: "От 3 часов в неделю. Планы адаптируются под ваш график и занятость.",
+  },
+  {
+    q: "Можно ли отменить подписку?",
+    a: "Да, в любой момент. Никаких скрытых условий и штрафов.",
+  },
+  {
+    q: "Нужно ли специальное оборудование?",
+    a: "Нет. Достаточно кроссовок и смартфона. Пульсометр и часы — приветствуются, но не обязательны.",
+  },
+  {
+    q: "Как быстро я увижу результат?",
+    a: "Большинство участников замечают улучшения уже через 4–6 недель регулярных тренировок.",
+  },
+];
+
+export default function Home() {
   return (
-    <section id={id} className="py-10 md:py-14">
-      <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-        <h2 className="text-2xl font-semibold tracking-tight text-zinc-900 md:text-3xl">
-          {title}
-        </h2>
-        {subtitle ? (
-          <p className="mt-3 max-w-3xl text-base text-zinc-600">{subtitle}</p>
-        ) : null}
-        <div className="mt-6">{children}</div>
-      </div>
-    </section>
-  );
-}
-
-function Home() {
-  return (
-    <>
-      <header className="border-b border-zinc-200/80 bg-white/85 backdrop-blur">
-        <div className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
-          <p className="text-sm font-semibold tracking-wide text-zinc-900">
-            Igor Run Club
-          </p>
-          <a
-            href="#final-cta"
-            className="rounded-full bg-zinc-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-zinc-700"
-          >
-            Записаться
-          </a>
+    <div className="mx-auto w-full max-w-[390px] bg-[#F2F3F5] text-[15px] leading-[1.6] text-[#14213D]">
+      <header className="sticky top-0 z-10 flex items-center justify-between border-b border-[#E8EAF0] bg-white px-5 py-[18px]">
+        <div className="text-base font-semibold tracking-[-0.2px] text-[#14213D]">
+          STRIDE CLUB
         </div>
+        <button className="rounded-[10px] bg-[#4A7CB5] px-4 py-2 text-[13px] font-medium text-white">
+          Вступить
+        </button>
       </header>
 
-      <main className="bg-zinc-50 pb-24 text-zinc-900">
-        <section className="py-14 md:py-20">
-          <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
-            <div className="rounded-3xl border border-zinc-200 bg-white px-5 py-10 shadow-[0_12px_36px_rgba(15,23,42,0.06)] sm:px-8">
-              <p className="inline-flex rounded-full border border-zinc-200 bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-700">
-                Осознанный бег с поддержкой тренера
+      <main>
+        <section className="px-5 pb-8 pt-7">
+          <div className="relative mb-5 overflow-hidden rounded-[22px] bg-gradient-to-br from-[#1A3060] to-[#243B70] px-[22px] pb-6 pt-7 before:absolute before:-right-10 before:-top-10 before:h-[180px] before:w-[180px] before:rounded-full before:bg-[rgba(74,124,181,0.18)] before:content-[''] after:absolute after:-bottom-[30px] after:-left-5 after:h-[120px] after:w-[120px] after:rounded-full after:bg-[rgba(255,255,255,0.04)] after:content-['']">
+            <p className="mb-4 text-[11px] font-normal uppercase tracking-[0.1em] text-[rgba(255,255,255,0.55)]">
+              Онлайн-клуб для бегунов
+            </p>
+            <h1 className="mb-3 text-[30px] font-semibold leading-[1.18] tracking-[-0.4px] text-white">
+              Бегайте быстрее.
+              <br />
+              Без травм.
+              <br />В сильном сообществе.
+            </h1>
+            <p className="mb-[22px] text-sm leading-[1.7] text-[rgba(255,255,255,0.65)]">
+              Персональные планы, поддержка тренера и 800+ атлетов рядом — всё в
+              одном клубе.
+            </p>
+            <button className="mb-[10px] block w-full rounded-[13px] bg-[#4A7CB5] px-[22px] py-[15px] text-[15px] font-medium text-white">
+              Начать бесплатно — 7 дней
+            </button>
+            <button className="block w-full rounded-[13px] border border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.1)] px-[22px] py-[13px] text-sm font-normal text-[rgba(255,255,255,0.8)]">
+              Узнать подробнее
+            </button>
+            <div className="mt-[18px] flex items-center gap-[10px]">
+              <div className="h-1.5 w-1.5 rounded-full bg-[#5B9FE0]" />
+              <p className="text-xs text-[rgba(255,255,255,0.5)]">
+                Тренируются прямо сейчас — 340 участников
               </p>
-              <h1 className="mt-5 text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">
-                Бегай с умом, без травм и откатов
-              </h1>
-              <p className="mt-5 max-w-3xl text-base leading-7 text-zinc-600 sm:text-lg">
-                С планом и поддержкой, которые реально дают результат
-              </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href="#final-cta"
-                  className="rounded-full bg-zinc-900 px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-zinc-700 sm:text-base"
-                >
-                  Записаться в клуб
-                </a>
-                <a
-                  href="#how-it-works"
-                  className="rounded-full border border-zinc-300 bg-white px-6 py-3 text-center text-sm font-semibold text-zinc-900 transition hover:bg-zinc-100 sm:text-base"
-                >
-                  Как это работает
-                </a>
-              </div>
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center gap-4 rounded-2xl border border-[#E8EAF0] bg-white px-4 py-[14px]">
+            <div className="flex flex-1 flex-col items-center">
+              <p className="text-[17px] font-semibold text-[#14213D]">800+</p>
+              <p className="mt-px text-[11px] text-[#9CA3AF]">Атлетов</p>
+            </div>
+            <div className="h-8 w-px bg-[#E8EAF0]" />
+            <div className="flex flex-1 flex-col items-center">
+              <p className="text-[17px] font-semibold text-[#14213D]">3 года</p>
+              <p className="mt-px text-[11px] text-[#9CA3AF]">Клубу</p>
+            </div>
+            <div className="h-8 w-px bg-[#E8EAF0]" />
+            <div className="flex flex-1 flex-col items-center">
+              <p className="text-[17px] font-semibold text-[#14213D]">4.9 ★</p>
+              <p className="mt-px text-[11px] text-[#9CA3AF]">Рейтинг</p>
             </div>
           </div>
         </section>
 
-        <Section id="coach" title="Тренер рядом">
-          <p className="max-w-3xl text-base leading-7 text-zinc-700">
-            Я — Игорь, тренер по бегу.
-            <br />
-            Помогаю бегать без травм и с результатом.
-            <br />
-            Работаю с новичками и теми, кто застрял в прогрессе.
+        <div className="mx-5 h-px bg-[#E8EAF0]" />
+
+        <section className="bg-white px-5 py-12">
+          <p className="mb-[14px] inline-block rounded-[20px] bg-[#E8F0FB] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A7CB5]">
+            Для кого
           </p>
-        </Section>
-
-        <Section id="for-whom" title="Кому подойдёт клуб">
-          <ul className="space-y-3">
-            {audience.map((item) => (
-              <li
-                key={item}
-                className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-zinc-700 shadow-sm"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="features" title="Что ты получаешь в клубе">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {features.map((feature) => (
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-[#14213D]">
+            Вы в нужном месте, если...
+          </h2>
+          <div className="mt-[18px]">
+            {forWhomItems.map((item) => (
               <article
-                key={feature.title}
-                className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm"
+                key={item.title}
+                className="mb-3 rounded-[18px] border-l-[3px] border-[#4A7CB5] bg-[#F7F8FA] p-[18px] last:mb-0"
               >
-                <h3 className="text-base font-semibold text-zinc-900">
-                  {feature.title}
+                <h3 className="mb-1.5 text-base font-medium text-[#14213D]">
+                  {item.title}
                 </h3>
-                <p className="mt-2 text-sm text-zinc-600">
-                  {feature.description}
+                <p className="text-sm leading-[1.6] text-[#6B7280]">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="mx-5 h-px bg-[#E8EAF0]" />
+
+        <section className="px-5 py-12">
+          <p className="mb-[14px] inline-block rounded-[20px] bg-[#E8F0FB] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A7CB5]">
+            Что вы получаете
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-[#14213D]">
+            Всё для роста. Ничего лишнего.
+          </h2>
+          <div className="mt-[18px] flex flex-col gap-3">
+            {features.map((item) => (
+              <article
+                key={item.title}
+                className="flex items-start gap-[14px] rounded-[18px] border border-[#E8EAF0] bg-white p-5"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#E8F0FB] text-xl">
+                  {item.icon}
+                </div>
+                <div>
+                  <h3 className="mb-1.5 text-base font-medium text-[#14213D]">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-[1.6] text-[#6B7280]">{item.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="mx-5 h-px bg-[#E8EAF0]" />
+
+        <section className="bg-white px-5 py-12">
+          <p className="mb-[14px] inline-block rounded-[20px] bg-[#E8F0FB] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A7CB5]">
+            Как это работает
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-[#14213D]">
+            Три шага до результата
+          </h2>
+          <div className="mt-5 flex flex-col gap-[18px]">
+            {steps.map((step, i) => (
+              <article key={step.title} className="flex items-start gap-[14px]">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#14213D] text-[13px] font-semibold text-white">
+                  {i + 1}
+                </div>
+                <div>
+                  <h3 className="mb-1.5 text-base font-medium text-[#14213D]">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm leading-[1.6] text-[#6B7280]">{step.text}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <div className="mx-5 h-px bg-[#E8EAF0]" />
+
+        <section className="px-5 py-12">
+          <p className="mb-[14px] inline-block rounded-[20px] bg-[#E8F0FB] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A7CB5]">
+            Результаты
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-[#14213D]">
+            Цифры наших атлетов
+          </h2>
+          <div className="mb-[18px] mt-[18px] grid grid-cols-2 gap-3">
+            {stats.map((stat) => (
+              <article key={stat.label} className="rounded-2xl bg-[#F2F3F5] px-4 py-[18px]">
+                <p className="text-4xl font-semibold tracking-[-1px] text-[#14213D]">
+                  {stat.value}
+                </p>
+                <p className="mt-0.5 text-xs text-[#6B7280]">{stat.label}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-3">
+            {testimonials.map((item) => (
+              <article
+                key={item.name}
+                className="rounded-[18px] border border-[#E8EAF0] bg-white p-5"
+              >
+                <div className="mb-[10px] flex items-center gap-3">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#D8E6F5] text-[13px] font-medium text-[#1A4A7A]">
+                    {item.initials}
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-[#14213D]">{item.name}</p>
+                    <p className="text-xs text-[#9CA3AF]">{item.city}</p>
+                  </div>
+                </div>
+                <p className="mt-1.5 text-sm leading-[1.65] text-[#374151]">
+                  {item.quote}
                 </p>
               </article>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section id="how-it-works" title="Как это работает">
-          <ol className="space-y-3">
-            {steps.map((step, index) => (
-              <li
-                key={step}
-                className="flex items-start gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-4 shadow-sm"
-              >
-                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white">
-                  {index + 1}
-                </span>
-                <span className="text-zinc-700">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </Section>
+        <div className="mx-5 h-px bg-[#E8EAF0]" />
 
-        <Section title="Клуб закрывает ключевые потребности бегуна">
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {coreValue.map((item) => (
-              <li
-                key={item}
-                className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-zinc-700 shadow-sm"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section
-          title="Ты не остаёшься один на один с тренировками"
-          subtitle="В клубе тёплая и мотивирующая атмосфера. Участники делятся отчётами, задают вопросы, поддерживают друг друга и вместе идут к своим целям. Я регулярно даю полезную информацию по темам тренировок, восстановления, питания и техники бега."
-        >
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-100 p-3 shadow-sm">
-              <div className="aspect-[4/5] rounded-xl bg-gradient-to-b from-zinc-200 to-zinc-100" />
-              <p className="mt-3 text-sm text-zinc-600">Скриншот чата клуба</p>
-            </div>
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-100 p-3 shadow-sm">
-              <div className="aspect-[4/5] rounded-xl bg-gradient-to-b from-zinc-200 to-zinc-100" />
-              <p className="mt-3 text-sm text-zinc-600">
-                Пример отчётов участников
-              </p>
-            </div>
-            <div className="rounded-2xl border border-dashed border-zinc-300 bg-zinc-100 p-3 shadow-sm">
-              <div className="aspect-[4/5] rounded-xl bg-gradient-to-b from-zinc-200 to-zinc-100" />
-              <p className="mt-3 text-sm text-zinc-600">
-                Полезные материалы от тренера
-              </p>
-            </div>
-          </div>
-        </Section>
-
-        <Section
-          title="Результаты учеников"
-          subtitle="Вот несколько примеров того, к чему приходят участники клуба:"
-        >
-          <ul className="space-y-3">
-            {results.map((item) => (
-              <li
-                key={item}
-                className="rounded-2xl border border-zinc-200 bg-white px-4 py-3 text-zinc-700 shadow-sm"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section id="faq" title="Частые вопросы">
-          <div className="space-y-3">
-            {faqItems.map((item) => (
-              <details
-                key={item.question}
-                className="rounded-2xl border border-zinc-200 bg-white px-4 py-4 shadow-sm"
-              >
-                <summary className="cursor-pointer list-none pr-6 text-base font-medium text-zinc-900">
-                  {item.question}
-                </summary>
-                <p className="mt-3 text-sm leading-6 text-zinc-600">
-                  {item.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="final-cta" title="Хочешь тренироваться осознанно и с результатом?">
-          <div className="rounded-3xl bg-zinc-900 px-5 py-8 text-white shadow-[0_16px_40px_rgba(15,23,42,0.2)] sm:px-8 sm:py-10">
-            <p className="max-w-3xl text-base leading-7 text-zinc-200">
-              Оставь заявку — я свяжусь с тобой, задам пару вопросов и подскажу,
-              подойдёт ли тебе клуб.
-            </p>
-            <a
-              href="#"
-              className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-200 sm:text-base"
+        <section className="bg-white px-5 py-12">
+          <p className="mb-[14px] inline-block rounded-[20px] bg-[#E8F0FB] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A7CB5]">
+            Сообщество
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-[#14213D]">
+            Вы не одни
+          </h2>
+          <p className="mb-[18px] text-sm leading-[1.6] text-[#6B7280]">
+            В клубе есть живые люди с похожими целями — и это меняет всё.
+          </p>
+          {communityItems.map((item) => (
+            <article
+              key={item.title}
+              className="mb-3 rounded-[18px] bg-[#F2F3F5] p-5 last:mb-0"
             >
-              Оставить заявку
-            </a>
+              <div className="mb-[10px] flex items-center gap-[10px]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-[#E8F0FB] text-base">
+                  {item.icon}
+                </div>
+                <h3 className="text-base font-medium text-[#14213D]">{item.title}</h3>
+              </div>
+              <p className="text-sm leading-[1.6] text-[#6B7280]">{item.text}</p>
+            </article>
+          ))}
+        </section>
+
+        <div className="mx-5 h-px bg-[#E8EAF0]" />
+
+        <section className="px-5 py-12">
+          <p className="mb-[14px] inline-block rounded-[20px] bg-[#E8F0FB] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#4A7CB5]">
+            FAQ
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-[#14213D]">
+            Частые вопросы
+          </h2>
+          <div className="mt-3">
+            {faqItems.map((item, idx) => (
+              <article
+                key={item.q}
+                className={`py-[18px] ${
+                  idx === faqItems.length - 1
+                    ? "border-b-0"
+                    : "border-b border-[#E8EAF0]"
+                }`}
+              >
+                <h3 className="text-[15px] font-medium text-[#14213D]">{item.q}</h3>
+                <p className="mt-2 text-sm leading-[1.65] text-[#6B7280]">{item.a}</p>
+              </article>
+            ))}
           </div>
-        </Section>
+        </section>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-zinc-200 bg-white/95 p-3 backdrop-blur md:hidden">
-        <a
-          href="#final-cta"
-          className="block rounded-full bg-zinc-900 px-5 py-3 text-center text-sm font-semibold text-white"
-        >
-          Записаться в клуб
-        </a>
-      </div>
-    </>
+      <section className="px-0 pb-10">
+        <div className="mx-5 rounded-3xl bg-[#14213D] px-6 py-8 text-center">
+          <p className="mb-4 inline-block rounded-[20px] bg-[rgba(74,124,181,0.2)] px-3 py-[5px] text-[11px] font-medium uppercase tracking-[0.08em] text-[#92BBE8]">
+            Начать сейчас
+          </p>
+          <h2 className="mb-2 text-2xl font-semibold leading-[1.22] tracking-[-0.3px] text-white">
+            Попробуйте 7 дней
+            <br />
+            бесплатно
+          </h2>
+          <p className="mb-6 text-sm leading-[1.65] text-[rgba(255,255,255,0.55)]">
+            Никакой карты. Никаких обязательств.
+            <br />
+            Просто начните бегать правильно.
+          </p>
+          <button className="mb-[10px] block w-full rounded-[14px] bg-[#4A7CB5] px-4 py-4 text-base font-medium text-white">
+            Вступить в клуб — бесплатно
+          </button>
+          <button className="block w-full rounded-[13px] border border-[rgba(255,255,255,0.15)] bg-transparent px-4 py-[13px] text-sm text-[rgba(255,255,255,0.55)]">
+            Задать вопрос тренеру
+          </button>
+          <p className="mt-3 text-xs text-[rgba(255,255,255,0.35)]">
+            990 ₽/мес после пробного периода · Отмена в любое время
+          </p>
+        </div>
+        <footer className="px-5 pt-6 text-center">
+          <p className="text-xs text-[#9CA3AF]">
+            © 2025 Stride Club · Все права защищены
+          </p>
+        </footer>
+      </section>
+    </div>
   );
 }
-
-export default Home;
